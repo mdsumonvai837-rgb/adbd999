@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ad BD - Premium Earning Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* প্রিমিয়াম সিএসএস ডিজাইন */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    body{background:#070b1a;color:white;overflow-x:hidden;}
+    
+    /* ব্যাকগ্রাউন্ড গ্লো ইফেক্ট */
+    body::before{content:"";position:fixed;width:400px;height:400px;background:#00d9ff33;border-radius:50%;top:-100px;left:-100px;filter:blur(80px);z-index:-1;}
+    body::after{content:"";position:fixed;width:350px;height:350px;background:#7b00ff33;border-radius:50%;bottom:-100px;right:-100px;filter:blur(80px);z-index:-1;}
+
+    /* হেডার */
+    .header{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;background:#0d1425;border-bottom:1px solid #1e2b48;position:sticky;top:0;z-index:100;}
+    .logo{font-size:24px;font-weight:bold;color:#00d9ff;text-shadow:0 0 10px #00d9ff;}
+    .balance-box{background:#121d35;padding:8px 15px;border-radius:10px;border:1px solid #00d9ff44; font-weight: bold; color: #00ff88;}
+
+    .hero{padding:25px 20px;text-align:center;}
+    .hero h1{font-size:32px;background:linear-gradient(to right,#00d9ff,#b366ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    
+    /* স্ট্যাটাস সেকশন */
+    .stats{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;padding:0 20px 20px;}
+    .card{background:#11192f;padding:15px;border-radius:15px;border:1px solid #233456;text-align:center;}
+    .card h3{font-size:12px;color:#00d9ff;margin-bottom:5px;}
+
+    /* রেফারেল বক্স */
+    .refer-box{margin:0 20px 20px; background:linear-gradient(145deg, #11192f, #0d1425); padding:15px; border-radius:20px; border:1px solid #b366ff44; text-align:center;}
+    .refer-link-area{display:flex; background:#070b1a; border-radius:10px; padding:10px; border:1px solid #233456; margin-top:10px; align-items:center;}
+    #referLink{flex:1; color:#aaa; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .copy-btn{background:#b366ff; border:none; color:white; padding:5px 12px; border-radius:8px; cursor:pointer;}
+
+    /* অ্যাড কার্ড ও টাইমার ওভারলে */
+    .ad-section{padding:10px 20px 20px; display:grid; grid-template-columns: 1fr 1fr; gap:15px;}
+    .ad-card{background:linear-gradient(145deg, #11192f, #0d1425); padding:20px; border-radius:20px; border:1px solid #00d9ff33; text-align:center; transition:0.3s; cursor: pointer; position: relative; overflow: hidden;}
+    .ad-card:active{transform:scale(0.95);}
+    .ad-card i{font-size:30px; margin-bottom:10px; color:#00d9ff;}
+    
+    /* টাইমার ওভারলে স্টাইল */
+    .timer-overlay{position: absolute; top:0; left:0; width:100%; height:100%; background:rgba(7, 11, 26, 0.98); display:none; flex-direction:column; justify-content:center; align-items:center; z-index: 10;}
+    .timer-circle{width: 55px; height: 55px; border: 4px solid #00d9ff; border-radius: 50%; display: flex; align-items:center; justify-content: center; font-weight: bold; color: #00d9ff; font-size: 18px; margin-bottom: 8px; box-shadow: 0 0 15px #00d9ff44;}
+
+    /* উইথড্র সেকশন */
+    .section-title{padding:10px 20px;font-size:18px;color:#00d9ff; font-weight:bold;}
+    .withdraw-box{margin:0 20px 20px;background:#11192f;padding:20px;border-radius:20px;border:1px solid #233456;}
+    .withdraw-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0;}
+    .method{padding:10px;text-align:center;background:#182544;border-radius:10px;cursor:pointer;border:1px solid #00d9ff33;font-size:13px;}
+    .method.active{border: 2px solid #00d9ff; background:#1e2b48;}
+    input{width:100%;padding:12px;margin-bottom:10px;border:none;border-radius:10px;background:#182544;color:white;outline:none;}
+    .submit-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#00d9ff,#7b00ff);color:white;font-weight:bold;cursor:pointer;}
+
+    .footer{text-align:center;padding:20px;color:#555;font-size:12px;}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Ad BD</div>
+  <div class="balance-box">৳ <span id="balanceDisplay">0</span></div>
+</header>
+
+<section class="hero">
+  <h1>Premium Earning</h1>
+  <p style="color:#aaa; font-size:13px; margin-top:5px;">অ্যাড দেখুন এবং ইনকাম করুন</p>
+</section>
+
+<section class="stats">
+  <div class="card"><h3>মোট আয়</h3><p>৳৫২০</p></div>
+  <div class="card"><h3>রেফার</h3><p>১২</p></div>
+  <div class="card"><h3>কাজ</h3><p>৪৫</p></div>
+</section>
+
+<section class="refer-box">
+  <div style="color:#b366ff; font-weight:bold; margin-bottom: 5px;"><i class="fas fa-users"></i> বন্ধুদের রেফার করুন</div>
+  <p style="font-size:11px; color:#aaa;">প্রতি রেফারে ১০ টাকা বোনাস!</p>
+  <div class="refer-link-area">
+    <span id="referLink">https://ad-bd.com/ref?user=786</span>
+    <button class="copy-btn" onclick="copyReferral()">Copy</button>
+  </div>
+</section>
+
+<section class="ad-section">
+  <div class="ad-card" id="card1" onclick="startAdTask(5, 'ad1', 'card1')">
+    <div class="timer-overlay"><div class="timer-circle">15</div><p style="font-size:10px; color:#00d9ff;">Ad Loading...</p></div>
+    <i class="fas fa-play-circle"></i>
+    <h4>ভিডিও বিজ্ঞাপন</h4>
+    <p style="font-size:11px; color:#aaa;">রিওয়ার্ড: ৳৫</p>
+  </div>
+
+  <div class="ad-card" id="card2" onclick="startAdTask(3, 'ad2', 'card2')">
+    <div class="timer-overlay"><div class="timer-circle">15</div><p style="font-size:10px; color:#00d9ff;">Ad Loading...</p></div>
+    <i class="fas fa-image"></i>
+    <h4>ব্যানার বিজ্ঞাপন</h4>
+    <p style="font-size:11px; color:#aaa;">রিওয়ার্ড: ৳৩</p>
+  </div>
+
+  <div class="ad-card" id="card3" onclick="startAdTask(10, 'ad3', 'card3')">
+    <div class="timer-overlay"><div class="timer-circle">15</div><p style="font-size:10px; color:#00d9ff;">Ad Loading...</p></div>
+    <i class="fas fa-bolt"></i>
+    <h4>নেটিভ বিজ্ঞাপন</h4>
+    <p style="font-size:11px; color:#aaa;">রিওয়ার্ড: ৳১০</p>
+  </div>
+
+  <div class="ad-card" id="card4" onclick="startAdTask(2, 'ad4', 'card4')">
+    <div class="timer-overlay"><div class="timer-circle">15</div><p style="font-size:10px; color:#00d9ff;">Ad Loading...</p></div>
+    <i class="fas fa-expand"></i>
+    <h4>পপআপ বিজ্ঞাপন</h4>
+    <p style="font-size:11px; color:#aaa;">রিওয়ার্ড: ৳২</p>
+  </div>
+</section>
+
+<h2 class="section-title"><i class="fas fa-wallet"></i> টাকা উত্তোলন</h2>
+<section class="withdraw-box">
+  <div class="withdraw-methods">
+    <div class="method active" onclick="selectMethod(this, 'Bkash')">Bkash</div>
+    <div class="method" onclick="selectMethod(this, 'Nagad')">Nagad</div>
+    <div class="method" onclick="selectMethod(this, 'Rocket')">Rocket</div>
+  </div>
+  <input type="number" id="withdrawAmount" placeholder="অ্যামাউন্ট (মিনিমাম ১০০)">
+  <input type="tel" id="bkashNumber" placeholder="আপনার নম্বর লিখুন">
+  <button class="submit-btn" onclick="processWithdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
+</section>
+
+<footer class="footer">
+  © 2026 Ad BD - Premium Earning Platform
+</footer>
+
+<script>
+  // ব্যালেন্স সিস্টেম (সবার জন্য আলাদা)
+  let userBalance = localStorage.getItem('user_balance') ? parseInt(localStorage.getItem('user_balance')) : 150;
+  document.getElementById('balanceDisplay').innerText = userBalance;
+
+  // আপনার দেওয়া অ্যাড লিঙ্কসমূহ
+  const adLinks = {
+    'ad1': "https://www.profitablecpmratenetwork.com/n9faw1vc07?key=8db379f2f5d2740dcc521798385d3ea1",
+    'ad2': "https://www.profitablecpmratenetwork.com/fhra69ibu?key=7eb23958ef855335545447e6674092d8",
+    'ad3': "https://www.profitablecpmratenetwork.com/zg4i80sp8?key=f00858b6312b446378e4c998eda6112f",
+    'ad4': "https://omg10.com/4/10996945"
+  };
+
+  // অ্যাড দেখা এবং ১৫ সেকেন্ডের টাইমার সিস্টেম
+  function startAdTask(reward, adKey, cardId) {
+    const card = document.getElementById(cardId);
+    const overlay = card.querySelector('.timer-overlay');
+    const timerCircle = card.querySelector('.timer-circle');
+
+    // ১. অ্যাড লিঙ্কটি নতুন ট্যাবে ওপেন হবে
+    window.open(adLinks[adKey], '_blank');
+
+    // ২. বাটনের ওপর টাইমার পর্দা চালু হবে
+    overlay.style.display = 'flex';
+    let timeLeft = 15;
+    timerCircle.innerText = timeLeft;
+
+    let countdown = setInterval(() => {
+      timeLeft--;
+      timerCircle.innerText = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        overlay.style.display = 'none';
+        
+        // ৩. টাইমার শেষ হলে ব্যালেন্স যোগ হবে
+        userBalance += reward;
+        saveData();
+        alert('অভিনন্দন! আপনার ব্যালেন্সে ৳' + reward + ' যোগ হয়েছে।');
+      }
+    }, 1000);
+  }
+
+  function saveData() {
+    localStorage.setItem('user_balance', userBalance);
+    document.getElementById('balanceDisplay').innerText = userBalance;
+  }
+
+  // রেফারেল কপি
+  function copyReferral() {
+    const link = document.getElementById('referLink').innerText;
+    navigator.clipboard.writeText(link);
+    alert('রেফার লিঙ্ক কপি হয়েছে!');
+  }
+
+  // উইথড্র সিস্টেম
+  let selectedMethod = 'Bkash';
+  function selectMethod(el, method) {
+    document.querySelectorAll('.method').forEach(m => m.classList.remove('active'));
+    el.classList.add('active');
+    selectedMethod = method;
+  }
+
+  function processWithdraw() {
+    // এখানে আপনার টেলিগ্রাম বট টোকেন ও চ্যাট আইডি দিন
+    const botToken = 'YOUR_BOT_TOKEN';
+    const chatId = 'YOUR_CHAT_ID';
+    
+    let amount = document.getElementById('withdrawAmount').value;
+    let number = document.getElementById('bkashNumber').value;
+
+    if(amount < 100 || amount > userBalance || number.length < 11){
+      alert('সঠিক তথ্য দিন অথবা পর্যাপ্ত ব্যালেন্স নেই।');
+      return;
+    }
+
+    const message = `🔔 New Withdraw Request!\n💰 Amount: ৳${amount}\n📱 Number: ${number}\n🏦 Method: ${selectedMethod}`;
+    const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+
+    fetch(url).then(res => {
+      if(res.ok) {
+        userBalance -= parseInt(amount);
+        saveData();
+        alert('রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!');
+      }
+    });
+  }
+</script>
+
+<script src='//libtl.com/sdk.js' data-zone='10993690' data-sdk='show_10993690'></script>
+
+</body>
+    </html>
